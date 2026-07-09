@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Grand Mix Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); font-size: 4rem; font-weight: 900; color: rgba(148, 163, 184, 0.05); z-index: -1; pointer-events: none; white-space: nowrap; user-select: none; }
+        .option-card { cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-card:hover { border-color: #6366f1; background-color: #f8fafc; }
+        input[type="radio"]:checked + span { font-weight: 800; color: #4f46e5; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen relative flex flex-col justify-between selection:bg-indigo-500/20">
+
+    <div class="watermark">kuldeephimachal83@gmail.com</div>
+
+    <!-- Navigation Bar -->
+    <nav class="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-indigo-600 to-blue-500 p-2.5 rounded-xl text-white shadow-md font-bold">
+                    🚀
+                </div>
+                <div>
+                    <h1 class="text-sm font-extrabold tracking-tight text-slate-900">DevOps Academy</h1>
+                    <p class="text-[10px] text-indigo-600 font-mono tracking-wider font-bold">DEVOPS GRAND MIX EXAM</p>
+                </div>
+            </div>
+            <div class="hidden md:flex flex-col items-end text-right">
+                <span class="text-xs font-bold text-slate-700">Created by: DevOps Eng KULDEEP</span>
+                <span class="text-[10px] text-indigo-600 font-mono">kuldeephimachal83@gmail.com</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- SCREEN 1: Registration -->
+        <div id="screen-start" class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 max-w-md mx-auto my-12 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="text-5xl mb-4">🧠</div>
+                <h2 class="text-2xl font-extrabold text-slate-900">Grand Mix Assessment</h2>
+                <p class="text-slate-500 text-sm">Testing Linux, Networking, Docker, and File Formats.</p>
+            </div>
+            <input type="text" id="studentName" placeholder="Enter Your Full Name" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-center">
+            <button onclick="initializeExam()" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl shadow-md transition-all uppercase tracking-widest text-xs">
+                Start 50-Question Exam
+            </button>
+        </div>
+
+        <!-- SCREEN 2: Quiz -->
+        <div id="screen-quiz" class="hidden">
+            <div class="mb-6 flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 shadow-sm sticky top-20 z-40">
+                <span id="displayStudent" class="font-bold text-sm"></span>
+                <span id="answeredCounter" class="text-xs font-mono font-bold text-indigo-600">0 / 50 Answered</span>
+            </div>
+            <div id="questions-workspace" class="space-y-6"></div>
+            <button onclick="evaluateExam()" class="w-full mt-8 py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-lg uppercase tracking-widest text-xs">
+                Submit & Analyze
+            </button>
+        </div>
+
+        <!-- SCREEN 3: Results -->
+        <div id="screen-results" class="hidden space-y-8">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-6xl block mb-4">🏆</span>
+                <h2 class="text-2xl font-extrabold text-slate-900">Assessment Complete</h2>
+                <div id="scoreMetric" class="text-6xl font-black text-indigo-600 my-6"></div>
+                <button onclick="dispatchReportEmail()" class="py-3 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs uppercase tracking-widest shadow-md">Email Results</button>
+            </div>
+            <div id="review-workspace" class="space-y-6"></div>
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="border-t border-slate-200 py-8 text-center text-slate-500 text-xs bg-white space-y-2">
+        <p class="font-bold text-slate-700 uppercase tracking-widest">Test Created by DevOps Eng KULDEEP</p>
+        <p class="font-mono text-indigo-400">kuldeephimachal83@gmail.com</p>
+        <div class="flex justify-center gap-4 mt-3">
+            <a href="https://linkedin.com/in/" target="_blank" class="text-slate-400 hover:text-indigo-600 transition text-lg"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/developer-kuldeep" target="_blank" class="text-slate-400 hover:text-indigo-600 transition text-lg"><i class="fa-brands fa-github"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const quizData = [
+            // Linux Basics & Flags (1-15)
+            {q: "Which command lists hidden files and uses human-readable sizes?", o: ["ls -l", "ls -a", "ls -lah", "ls -h"], a: 2, r: "-l is long format, -a is all (hidden), -h is human-readable."},
+            {q: "What is the result of 'rm -rf /'?", o: ["Clears terminal", "Deletes only log files", "Forcefully deletes everything from system root", "Lists files"], a: 2, r: "It forces recursive deletion of the root directory. NEVER run this."},
+            {q: "Which command creates a folder and all its missing parents?", o: ["mkdir -p", "mkdir -r", "mkdir -a", "mkdir -f"], a: 0, r: "-p (parents) creates the full directory tree structure."},
+            {q: "How to check system RAM usage?", o: ["top", "df", "free -m", "ls"], a: 2, r: "free -m displays memory in megabytes."},
+            {q: "What does 'chmod 755' do?", o: ["Locks file", "User: All, Group: Read/Exec, Others: Read/Exec", "Everyone gets Read only", "Admin only"], a: 1, r: "7 (User full: rwx), 5 (Group: r-x), 5 (Others: r-x)."},
+            {q: "How to add 'rahul' to the 'docker' group?", o: ["usermod -aG docker rahul", "useradd -G docker rahul", "gpasswd rahul docker", "groupadd rahul docker"], a: 0, r: "-aG (Append to Group) keeps existing groups and adds the new one."},
+            {q: "What signal does 'kill -9' send?", o: ["SIGTERM (Soft)", "SIGKILL (Hard)", "SIGHUP", "SIGINT"], a: 1, r: "-9 sends SIGKILL, which is immediate forced termination."},
+            {q: "Which command verifies the current shell location?", o: ["whoami", "pwd", "whereami", "ls"], a: 1, r: "pwd = Print Working Directory."},
+            {q: "How to read the end of a file live?", o: ["tail -f", "head -f", "cat -f", "read -f"], a: 0, r: "tail -f follows the file stream in real-time."},
+            {q: "Which directory contains system configuration files?", o: ["/bin", "/home", "/etc", "/var"], a: 2, r: "/etc holds global system configuration."},
+            {q: "What command shows all active network connections?", o: ["ping", "ss -tulpn", "ip", "ifconfig"], a: 1, r: "ss (Socket Statistics) shows TCP/UDP sockets."},
+            {q: "How to update package lists in Ubuntu?", o: ["apt upgrade", "apt update", "apt install", "apt list"], a: 1, r: "update fetches latest package metadata."},
+            {q: "What is the loopback IP?", o: ["0.0.0.0", "192.168.1.1", "127.0.0.1", "8.8.8.8"], a: 2, r: "127.0.0.1 always refers to your own local machine."},
+            {q: "How to change file owner?", o: ["chown", "chmod", "chgrp", "chuser"], a: 0, r: "chown = Change Owner."},
+            {q: "Which command searches text in files?", o: ["find", "search", "grep", "locate"], a: 2, r: "grep is the standard text-pattern search utility."},
+            // Networking & HTTP (16-30)
+            {q: "Default HTTP port?", o: ["22", "80", "443", "3306"], a: 1, r: "HTTP = 80, HTTPS = 443."},
+            {q: "Default HTTPS port?", o: ["80", "443", "22", "8080"], a: 1, r: "HTTPS uses Port 443 for encryption."},
+            {q: "Status 200 means?", o: ["Error", "OK", "Forbidden", "Moved"], a: 1, r: "200 is success."},
+            {q: "Status 404 means?", o: ["Found", "Not Found", "Server Error", "Redirect"], a: 1, r: "404 is Page Not Found."},
+            {q: "Status 500 means?", o: ["Success", "Forbidden", "Internal Server Error", "Timeout"], a: 2, r: "500 is a backend application crash."},
+            {q: "What does DNS translate?", o: ["Names to IPs", "IPs to Names", "Files to IPs", "None"], a: 0, r: "DNS maps names like google.com to IP addresses."},
+            {q: "What tool tests network connection?", o: ["ping", "ssh", "git", "npm"], a: 0, r: "ping verifies connectivity."},
+            {q: "What is an IP address?", o: ["A unique computer address", "A website name", "A database file", "A browser"], a: 0, r: "IP address identifies a host on a network."},
+            {q: "What is a port?", o: ["A physical hole", "A virtual door to an app", "A file extension", "A cloud region"], a: 1, r: "Ports act as virtual 'doors' to services."},
+            {q: "What is the tool to test API endpoints?", o: ["npm", "curl", "git", "ls"], a: 1, r: "curl performs network requests to APIs."},
+            {q: "Which protocol is connection-oriented?", o: ["TCP", "UDP", "IP", "ICMP"], a: 0, r: "TCP establishes a handshake (3-way) for reliable data transfer."},
+            {q: "Which protocol is connectionless/fast?", o: ["TCP", "UDP", "SSH", "HTTP"], a: 1, r: "UDP sends packets without waiting for confirmation."},
+            {q: "What is a subnet mask used for?", o: ["Encryption", "Dividing networks", "Running apps", "Printing"], a: 1, r: "It defines network boundaries."},
+            {q: "What does SSH stand for?", o: ["Secure Shell", "Super Shell", "System Shell", "Standard Shell"], a: 0, r: "Secure Shell."},
+            {q: "What port is MySQL default?", o: ["80", "443", "3306", "22"], a: 2, r: "MySQL typically listens on 3306."},
+            // Docker (31-45)
+            {q: "What is the Docker image blueprint?", o: ["The running app", "The file", "The read-only template", "A container"], a: 2, r: "Image = Template; Container = Running Instance."},
+            {q: "What command builds an image?", o: ["docker run", "docker build", "docker push", "docker pull"], a: 1, r: "build reads the Dockerfile."},
+            {q: "Dockerfile extension?", o: [".txt", ".json", "None", ".yaml"], a: 2, r: "It is simply 'Dockerfile'."},
+            {q: "RUN vs CMD?", o: ["Same", "RUN is build-time, CMD is run-time", "CMD is build-time", "Neither"], a: 1, r: "RUN bakes the image, CMD starts the app."},
+            {q: "How to map local port 8080 to container 80?", o: ["-p 8080:80", "-p 80:8080", "-map 8080", "-link 8080"], a: 0, r: "Format is host:container."},
+            {q: "Docker -d flag?", o: ["Delete", "Detached (background)", "Display", "Debug"], a: 1, r: "Detached keeps terminal open."},
+            {q: "How to see running containers?", o: ["docker ps", "docker list", "docker view", "docker status"], a: 0, r: "ps = process status."},
+            {q: "What is .dockerignore?", o: ["Hides files", "Excludes files from build", "Deletes files", "Config file"], a: 1, r: "Prevents copying unnecessary local files."},
+            {q: "What is Docker Hub?", o: ["A database", "A registry/cloud storage for images", "A terminal", "A website"], a: 1, r: "It stores Docker images."},
+            {q: "What is Docker Compose?", o: ["Multi-container orchestration", "A single app", "A server", "A shell"], a: 0, r: "Compose manages multiple services."},
+            {q: "Does Dockerfile have an extension?", o: ["Yes, .df", "Yes, .docker", "No", "Yes, .txt"], a: 2, r: "No extension."},
+            {q: "What is a Volume?", o: ["A file", "A persistent storage area", "A command", "A process"], a: 1, r: "Volumes keep data after container deletion."},
+            {q: "What is -v flag?", o: ["Version", "View", "Volume/Bind Mount", "Virtual"], a: 2, r: "-v handles volumes."},
+            {q: "How to enter a container?", o: ["docker enter", "docker exec -it", "ssh container", "docker open"], a: 1, r: "exec runs a command inside the box."},
+            {q: "Can you run Docker on GitHub Pages?", o: ["Yes", "No", "Only for Pro", "Only for free"], a: 1, r: "Pages only hosts static HTML/JS."},
+            // Data & Misc (46-50)
+            {q: "JSON file extension?", o: [".js", ".json", ".xml", ".txt"], a: 1, r: "JSON is .json."},
+            {q: "YAML extension?", o: [".yml", ".json", ".xml", ".txt"], a: 0, r: ".yaml or .yml."},
+            {q: "JavaScript file?", o: [".java", ".js", ".node", ".html"], a: 1, r: ".js."},
+            {q: "Python extension?", o: [".py", ".python", ".node", ".js"], a: 0, r: ".py."},
+            {q: "Is YAML used in Kubernetes?", o: ["Yes", "No", "Only for JSON", "Never"], a: 0, r: "Yes, standard for K8s."}
+        ];
+
+        let userChoices = new Array(quizData.length).fill(null);
+
+        function initializeExam() {
+            const name = document.getElementById('studentName').value.trim();
+            if(!name) { alert("Please enter name"); return; }
+            document.getElementById('displayStudent').textContent = `Candidate: ${name}`;
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            
+            const workspace = document.getElementById('questions-workspace');
+            quizData.forEach((item, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm";
+                qDiv.innerHTML = `<h4 class="font-bold mb-4">${index + 1}. ${item.q}</h4>` +
+                    item.o.map((opt, oIdx) => `
+                        <label class="option-card block p-4 border border-slate-200 rounded-xl mb-2 cursor-pointer">
+                            <input type="radio" name="q${index}" value="${oIdx}" onchange="recordChoice(${index}, ${oIdx})">
+                            <span class="ml-2 text-sm">${opt}</span>
+                        </label>`).join('');
+                workspace.appendChild(qDiv);
+            });
+        }
+
+        function recordChoice(qIndex, oIndex) {
+            userChoices[qIndex] = oIndex;
+            document.getElementById('answeredCounter').innerText = `${userChoices.filter(a => a !== null).length} / 50 Answered`;
+        }
+
+        function evaluateExam() {
+            let score = 0;
+            const review = document.getElementById('review-workspace');
+            quizData.forEach((item, i) => {
+                if(userChoices[i] === item.a) score++;
+                review.innerHTML += `
+                    <div class="p-4 rounded-xl border ${userChoices[i] === item.a ? 'bg-green-50' : 'bg-red-50'}">
+                        <p class="font-bold">${i+1}. ${item.q}</p>
+                        <p class="text-sm">Your answer: ${userChoices[i] !== null ? item.o[userChoices[i]] : 'None'}</p>
+                        <p class="text-sm text-green-700 font-bold">Correct: ${item.o[item.a]}</p>
+                        <p class="text-xs text-slate-500 mt-2 italic">${item.r}</p>
+                    </div>
+                `;
+            });
+            document.getElementById('scoreMetric').innerText = `${score} / 50`;
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+        }
+
+        function dispatchReportEmail() {
+            const name = document.getElementById('studentName').value;
+            const score = userChoices.filter((a, i) => a === quizData[i].a).length;
+            window.location.href = `mailto:kuldeephimachal83@gmail.com?subject=Grand Mix Exam Results: ${name}&body=Student: ${name}%0D%0AScore: ${score}/50`;
+        }
+    </script>
+</body>
+</html>
